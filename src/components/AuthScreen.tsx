@@ -14,7 +14,7 @@ export const AuthScreen: React.FC = () => {
 
   const mapAuthError = (raw: string): { message: string; raw?: string } => {
     const lower = raw.toLowerCase();
-    if (lower.includes('supabase not configured')) {
+    if (lower.includes('supabase not configured') || lower.includes('vite_supabase_')) {
       return { message: t.auth.notConfigured, raw };
     }
     if (lower.includes('email not confirmed') || lower.includes('email_not_confirmed')) {

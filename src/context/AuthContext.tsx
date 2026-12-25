@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type { User } from '@supabase/supabase-js';
-import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import { isSupabaseConfigured, supabase, supabaseConfigError } from '../lib/supabase';
 
 interface AuthContextValue {
   user: User | null;
@@ -43,7 +43,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const signIn = useCallback(async (email: string, password: string) => {
-    if (!supabase) return { error: 'Supabase not configured' };
+    if (!supabase) return { error: supabaseConfigError || 'Supabase not configured' };
     try {
       const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
       if (!error) return { error: null };

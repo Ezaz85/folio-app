@@ -14,6 +14,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { WALLET_META } from '../constants';
+import { supabaseConfigError } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -95,11 +96,18 @@ export const WalletsScreen: React.FC<WalletsScreenProps> = ({
 
   return (
     <div className="flex flex-col gap-gutter-md">
-      {/* Local Preview Mode Banner if Supabase env vars are not set */}
+      {/* Local Preview Mode / Config Diagnostic Banner if Supabase env vars are missing or invalid */}
       {!isCloudMode && (
-        <div className="glass px-4 py-2.5 border border-warn/35 bg-warn/10 flex items-center gap-2.5 text-warn">
-          <AlertTriangle className="w-4 h-4 shrink-0" />
-          <span className="text-body-sm">{t.walletsScreen.localBanner}</span>
+        <div className="glass px-4 py-2.5 border border-warn/35 bg-warn/10 flex items-start gap-2.5 text-warn">
+          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+          <div className="flex flex-col gap-0.5 min-w-0">
+            <span className="text-body-sm">{t.walletsScreen.localBanner}</span>
+            {supabaseConfigError && (
+              <span className="text-[11px] font-mono text-warn/80 break-words">
+                {supabaseConfigError}
+              </span>
+            )}
+          </div>
         </div>
       )}
 
