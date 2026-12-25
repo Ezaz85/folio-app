@@ -1,0 +1,300 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Folio — Black & Orange iOS Liquid Glass
+   ========================================================================== */
+
+:root {
+  --obsidian: #070709;
+  --orange: #ff6b00;
+  --orange-bright: #ff7a18;
+  --amber-glow: #ff9500;
+  --income: #22c55e;
+  --warn: #facc15;
+  --over: #ef4444;
+
+  --glass-fill: rgba(22, 22, 26, 0.58);
+  --glass-fill-strong: rgba(22, 22, 26, 0.82);
+  --glass-blur: blur(22px) saturate(160%);
+  --spec-hi: rgba(255, 255, 255, 0.14);
+  --spec-lo: rgba(255, 255, 255, 0.05);
+  --glass-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+  --chip-fill: rgba(255, 255, 255, 0.07);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: var(--obsidian);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  body {
+    @apply bg-obsidian text-ink antialiased;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+
+  /* Language-aware font stacks */
+  html[lang='bn'] body {
+    @apply font-bn;
+  }
+  html[lang='en'] body {
+    @apply font-en;
+  }
+
+  /* Bengali matras/conjuncts need extra vertical room on interactive pills */
+  html[lang='bn'] button,
+  html[lang='bn'] .chip,
+  html[lang='bn'] .pill,
+  html[lang='bn'] [role='tab'] {
+    line-height: 1.65;
+  }
+  html[lang='bn'] h1,
+  html[lang='bn'] h2,
+  html[lang='bn'] h3 {
+    line-height: 1.45;
+  }
+
+  ::selection {
+    background: rgba(255, 107, 0, 0.3);
+  }
+
+  /* iOS zooms inputs smaller than 16px on focus */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  button {
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='datetime-local'],
+  input[type='time'] {
+    color-scheme: dark;
+  }
+}
+
+@layer components {
+  /* ---------- Ambient canvas: fixed, non-scrolling orange/amber orbs ---------- */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    background: var(--obsidian);
+  }
+  .ambient::before,
+  .ambient::after {
+    content: '';
+    position: absolute;
+    border-radius: 9999px;
+  }
+  /* Burnt orange ~18%, top-right */
+  .ambient::before {
+    width: 460px;
+    height: 460px;
+    top: -170px;
+    right: -170px;
+    background: radial-gradient(circle at center, rgba(255, 107, 0, 0.18) 0%, rgba(255, 107, 0, 0.08) 40%, rgba(255, 107, 0, 0) 70%);
+  }
+  /* Warm amber ~12%, bottom-left */
+  .ambient::after {
+    width: 480px;
+    height: 480px;
+    bottom: -180px;
+    left: -190px;
+    background: radial-gradient(circle at center, rgba(255, 149, 0, 0.12) 0%, rgba(255, 149, 0, 0.05) 42%, rgba(255, 149, 0, 0) 70%);
+  }
+
+  /* ---------- Primary smoked glass card ---------- */
+  .glass {
+    background: var(--glass-fill);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border-radius: 24px;
+    border-top: 1px solid var(--spec-hi);
+    border-left: 1px solid var(--spec-hi);
+    border-bottom: 1px solid var(--spec-lo);
+    border-right: 1px solid var(--spec-lo);
+    box-shadow: var(--glass-shadow);
+  }
+  .glass-hero {
+    border-top-color: rgba(255, 107, 0, 0.35);
+    border-left-color: rgba(255, 107, 0, 0.35);
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.75), 0 0 32px -12px rgba(255, 107, 0, 0.25);
+  }
+  .glass-alert {
+    border: 1px solid rgba(255, 107, 0, 0.4);
+    box-shadow: 0 0 24px rgba(255, 107, 0, 0.18);
+  }
+
+  /* Top-level pills (top bar). Lighter blur, never nested inside a glass card. */
+  .glass-pill {
+    background: rgba(22, 22, 26, 0.62);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 9999px;
+    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Floating navigation dock */
+  .glass-dock {
+    background: rgba(22, 22, 26, 0.72);
+    -webkit-backdrop-filter: blur(26px) saturate(170%);
+    backdrop-filter: blur(26px) saturate(170%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* Bottom sheets / modals */
+  .glass-sheet {
+    background: var(--glass-fill-strong);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border-top: 1px solid rgba(255, 107, 0, 0.35);
+    border-left: 1px solid var(--spec-hi);
+    border-right: 1px solid var(--spec-lo);
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.8);
+  }
+  .sheet-max {
+    max-height: calc(100vh - var(--safe-top) - 12px);
+    max-height: calc(100dvh - var(--safe-top) - 12px);
+  }
+
+  /* ---------- Lightweight inner chips (NO backdrop-filter) ---------- */
+  .chip {
+    background: var(--chip-fill);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 9999px;
+  }
+  .chip-active {
+    background: rgba(255, 107, 0, 0.2);
+    border: 1px solid rgba(255, 107, 0, 0.55);
+    color: var(--amber-glow);
+    box-shadow: 0 0 14px rgba(255, 107, 0, 0.25);
+  }
+  .tile {
+    background: var(--chip-fill);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+  }
+  .well {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+  }
+  /* Solid smoked pill for scrolling rows (no blur => smooth scroll on iOS) */
+  .pill-solid {
+    background: rgba(22, 22, 26, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 9999px;
+  }
+
+  .field {
+    @apply w-full rounded-full px-4 py-2.5 text-ink placeholder:text-ink-muted outline-none transition-colors duration-state-change;
+    background: var(--chip-fill);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+  }
+  .field:focus {
+    border-color: rgba(255, 107, 0, 0.6);
+  }
+  .field-label {
+    @apply text-label-sm text-ink-muted;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-semibold text-obsidian transition-transform duration-state-change active:scale-[0.97] disabled:opacity-50;
+    background: linear-gradient(90deg, var(--orange) 0%, var(--amber-glow) 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    border-left: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 24px rgba(255, 107, 0, 0.5);
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-1.5 text-ink transition-colors duration-state-change active:scale-[0.97];
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-1.5 text-over transition-colors duration-state-change active:scale-[0.97];
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+  }
+  .icon-btn {
+    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-muted transition-colors duration-state-change active:scale-95;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .progress-track {
+    @apply w-full overflow-hidden rounded-full;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* ---------- Numerals ---------- */
+  .num {
+    font-family: Inter, 'Hind Siliguri', system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+    white-space: nowrap;
+  }
+  html[lang='bn'] .num.bn-digits {
+    font-family: 'Hind Siliguri', Inter, system-ui, sans-serif;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* ---------- Safe-area layout helpers ---------- */
+  .pt-safe-top {
+    padding-top: calc(var(--safe-top) + 14px);
+  }
+  .pb-nav-safe {
+    padding-bottom: calc(var(--safe-bottom) + 112px);
+  }
+  .pb-safe {
+    padding-bottom: calc(var(--safe-bottom) + 16px);
+  }
+  .dock-pos {
+    bottom: calc(var(--safe-bottom) + 10px);
+  }
+  .toast-pos {
+    top: calc(var(--safe-top) + 10px);
+  }
+}
